@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chicken Adobo Recipe</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="hamburger" onclick="toggleSidebar()">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <div class="logo">LUTONG-BAHAY CORNER</div>
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Recipes</a></li>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <h3>Recipe Categories</h3>
+        <ul>
+            <li><a href="#">Chicken Recipes</a></li>
+            <li><a href="#">Beef Recipes</a></li>
+            <li><a href="#">Pork Recipes</a></li>
+            <li><a href="#">Vegetarian</a></li>
+            <li><a href="#">Desserts</a></li>
+        </ul>
+        <h3>Popular Recipes</h3>
+        <ul>
+            <li><a href="#">Chicken Adobo</a></li>
+            <li><a href="#">Beef Tapa</a></li>
+            <li><a href="#">Pork Sinigang</a></li>
+            <li><a href="#">Tinola</a></li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <header>
+                <h1>Chicken Adobo Recipe</h1>
+            </header>
+            <div class="details">
+                <div>
+                    <strong>Cooking Time:</strong> 30 MINS
+                </div>
+                <div>
+                    <strong>Prep Time:</strong> 15 MINS
+                </div>
+                <div>
+                    <strong>Difficulty:</strong> Easy
+                </div>
+                <div>
+                    <strong>Serves:</strong> 4 People
+                </div>
+            </div>
+            <section class="procedure">
+                <h2>Procedure</h2>
+                <ol>
+                    <li>Marinate the chicken: In a large bowl, combine chicken pieces, soy sauce, vinegar, garlic, bay leaves, and peppercorns. Mix well and let it marinate for at least 30 minutes (or up to 2 hours in the fridge).</li>
+                    <li>Cook the chicken: Heat oil in a large pot or skillet over medium heat. Remove chicken from marinade (reserve marinade) and brown the pieces for 5-7 minutes per side.</li>
+                    <li>Simmer: Add the reserved marinade and enough water to cover the chicken. Bring to a boil, then reduce heat and simmer for 30-40 minutes, or until chicken is tender and sauce has thickened.</li>
+                    <li>Serve: Remove from heat, garnish with green onions if desired, and serve hot with steamed rice.</li>
+                </ol>
+            </section>
+            <aside class="ingredients">
+                <h2>Ingredients</h2>
+                <ul>
+                    <li>2 tbsp canola oil</li>
+                    <li>6 cloves garlic, crushed</li>
+                    <li>1 pc onion, sliced</li>
+                    <li>1 kilogram chicken cut ups</li>
+                    <li>2 tbsp vinegar</li>
+                    <li>1/4 cup soy sauce</li>
+                    <li>1 cup water</li>
+                    <li>2 pcs bay leaves</li>
+                    <li>1 tsp whole black peppercorns, slightly crushed</li>
+                    <li>2 pc Knorr chicken cubes</li>
+                    <li>1 tsp brown sugar, packed</li>
+                    <li>Option: 1 cup kale or spinach</li>
+                </ul>
+                <div class="other-recipes">
+                    <h3>Other Recipes to Try</h3>
+                    <ul>
+                        <li>Beef Tapa</li>
+                        <li>Pork Sinigang</li>
+                        <li>Tinola</li>
+                        <li>Caldereta</li>
+                    </ul>
+                </div>
+            </aside>
+            <footer>
+                <p>&copy; 2026 LUTONG-BAHAY CORNER.</p>
+            </footer>
+        </div>
+    </div>
+    <script>
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const navbarLinks = document.querySelector('.navbar ul');
+            
+            // On mobile, inject navbar links into sidebar if not already there
+            if (window.innerWidth <= 768 && !sidebar.querySelector('.mobile-nav-links')) {
+                const mobileLinks = navbarLinks.cloneNode(true);
+                mobileLinks.className = 'mobile-nav-links';
+                sidebar.insertBefore(mobileLinks, sidebar.firstChild);
+            }
+
+            // Only toggle sidebar
+            sidebar.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>

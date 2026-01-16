@@ -1,0 +1,316 @@
+ body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        .navbar {
+            background-color: darkorange;
+            color: white;
+            padding: 10px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            box-sizing: border-box;
+            z-index: 1002;
+        }
+        .navbar .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+        }
+        .navbar ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+        .navbar li {
+            margin-left: 20px;
+        }
+        .navbar a {
+            color: black;
+            text-decoration: none;
+            font-weight: 400;
+            font-size: 15px;
+            padding-right: 25px;
+        }
+        .navbar a:hover {
+            text-decoration: underline;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: white;
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+        .sidebar {
+            width: 220px;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 2px 0 4px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 60px; /* Adjust based on navbar height */
+            left: 0;
+            height: calc(100vh - 60px);
+            overflow-y: auto;
+            transform: translateX(0);
+            transition: transform 0.3s ease;
+        }
+        .sidebar.hidden {
+            transform: translateX(-100%);
+        }
+        .sidebar h3 {
+            color: black;
+            border-bottom: 2px solid #d2691e;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        .sidebar ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar li {
+            margin-bottom: 10px;
+        }
+        .sidebar a {
+            color: #333;
+            text-decoration: none;
+        }
+        .sidebar a:hover {
+            color: #d2691e;
+        }
+        .main-content {
+            margin-left: 250px; 
+            padding: 20px;
+            margin-top: 60px;
+        }
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-areas:
+                "header header"
+                "details details"
+                "procedure ingredients"
+                "footer footer";
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        header {
+            grid-area: header;
+            background-image: url("https://cdn.aboutamom.com/uploads/2024/09/filipino-chicken-adobo-a_aam_filipino_chicken_adobo_feature_9.jpeg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+            text-align: center;
+            padding: 50px 50px;
+            margin-left: 0px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        header h1 {
+            margin: 10;
+            font-size: 2.5em;
+        }
+        .details {
+            grid-area: details;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .details div {
+            text-align: center;
+            margin: 10px;
+        }
+        .details strong {
+            display: block;
+            font-size: 1.2em;
+            color: #d2691e;
+        }
+        .procedure {
+            grid-area: procedure;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .procedure h2 {
+            color: #d2691e;
+            border-bottom: 2px solid #d2691e;
+            padding-bottom: 10px;
+        }
+        .procedure ol {
+            padding-left: 20px;
+        }
+        .procedure li {
+            margin-bottom: 10px;
+        }
+        .ingredients {
+            grid-area: ingredients;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .ingredients h2 {
+            color: #d2691e;
+            border-bottom: 2px solid #d2691e;
+            padding-bottom: 10px;
+        }
+        .ingredients ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .ingredients li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .ingredients li::before {
+            content: "•";
+            color: #d2691e;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+        .other-recipes {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border: 1px solid #d2691e;
+            border-radius: 8px;
+        }
+        .other-recipes h3 {
+            color: #d2691e;
+            margin-top: 0;
+            border-bottom: 1px solid #d2691e;
+            padding-bottom: 5px;
+        }
+        .other-recipes ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .other-recipes li {
+            margin-bottom: 5px;
+            padding-left: 15px;
+            position: relative;
+        }
+        .other-recipes li::before {
+            content: "→";
+            color: #d2691e;
+            position: absolute;
+            left: 0;
+        }
+        footer {
+            grid-area: footer;
+            text-align: center;
+            padding: 20px;
+            background-color: #333;
+            color: white;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+/* Default */
+body {
+    font-size: 16px;
+}
+
+
+        @media screen and (max-width: 768px) {
+            .navbar {
+                padding: 10px;
+            }
+            .navbar ul {
+                display: none;
+            }
+            /* Consolidate navigation into sidebar for mobile to avoid overlap */
+            .mobile-nav-links {
+                display: block;
+                list-style: none;
+                padding: 0;
+                margin-bottom: 15px;
+                border-bottom: 2px solid #d2691e;
+                padding-bottom: 10px;
+            }
+            .mobile-nav-links li {
+                margin: 10px 0;
+            }
+            .mobile-nav-links a {
+                color: #d2691e;
+                font-weight: bold;
+                font-size: 1.1em;
+                text-decoration: none;
+            }
+
+            .navbar li {
+                margin: 10px 0;
+                text-align: center;
+            }
+            .hamburger {
+                display: flex;
+            }
+            
+            .sidebar {
+                transform: translateX(-100%); 
+                z-index: 1001; 
+                top: 50px; 
+                height: calc(100vh - 50px);
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+
+            .main-content {
+                margin-left: 0;
+                margin-top: 60px;
+            }
+
+            .container {
+                grid-template-areas:
+                    "header"
+                    "details"
+                    "procedure"
+                    "ingredients"
+                    "footer";
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                padding: 30px 20px;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .details {
+                flex-direction: column;
+            }
+        }
+
+/* Desktop */
+@media (min-width: 1025px) {
+    body {
+        font-size: 18px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
